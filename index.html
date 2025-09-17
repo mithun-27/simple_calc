@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e06158;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      background: #000000;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+
+    .display {
+      width: 100%;
+      height: 60px;
+      border: none;
+      background: #f9fbfd;
+      border-radius: 10px;
+      text-align: right;
+      font-size: 2rem;
+      padding: 10px;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #f1f5f9;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #e2e8f0;
+    }
+
+    .operator {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .operator:hover {
+      background: #2563eb;
+    }
+
+    .clear {
+      background: #0073ff;
+    }
+
+    .delete {
+      background: #006eff;
+    }
+
+    .equals {
+      background: #22c55e;
+      color: white;
+    }
+
+    .equals:hover {
+      background: #16a34a;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="display" class="display" value="0" disabled>
+    <div class="buttons">
+      <button class="clear">Clear</button>
+      <button class="delete">⌫</button>
+      <button class="operator">÷</button>
+      <button class="operator">×</button>
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button class="operator">-</button>
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button class="operator">+</button>
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button class="equals">=</button>
+      <button>0</button>
+      <button>.</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+    const buttons = document.querySelectorAll("button");
+
+    let currentInput = "0";
+
+    const updateDisplay = () => {
+      display.value = currentInput;
+    };
+
+    const handleInput = (value) => {
+      try {
+        if (value === "Clear") {
+          currentInput = "0";
+        } else if (value === "⌫") {
+          currentInput = currentInput.slice(0, -1) || "0";
+        } else if (value === "=") {
+          try {
+            currentInput = eval(
+              currentInput.replace(/×/g, "*").replace(/÷/g, "/")
+            ).toString();
+          } catch {
+            currentInput = "Error";
+          }
+        } else {
+          if (currentInput === "0" && !isNaN(value)) {
+            currentInput = value;
+          } else {
+            currentInput += value;
+          }
+        }
+        updateDisplay();
+      } catch (error) {
+        currentInput = "Error";
+        updateDisplay();
+      }
+    };
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => handleInput(btn.textContent));
+    });
+  </script>
+</body>
+</html>
